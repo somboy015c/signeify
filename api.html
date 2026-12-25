@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SHEBA API: a virtual signer for your platform</title>
+<meta name="description" content="Put SHEBA on a website, app or screen. Send text, live speech or a recording, and she signs it in ASL.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b2442"><link rel="canonical" href="https://signeify.com/api.html"><meta property="og:title" content="SHEBA API: a virtual signer for your platform"><meta property="og:description" content="Put SHEBA on a website, app or screen. Send text, live speech or a recording, and she signs it in ASL."><meta property="og:image" content="https://signeify.com/img/share.jpg"><meta property="og:url" content="https://signeify.com/api.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.png"><link rel="stylesheet" href="site.css"></head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="index.html" aria-label="Signeify home"><svg viewBox="0 0 854 1124" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M287 665L289 689L308 710L336 726L366 738L428 742L450 751L475 756L576 760L604 749L617 736L621 725L622 708L614 688L592 669L572 663L519 662L472 652L382 647L307 649L292 655ZM243 553L245 576L260 600L286 619L315 625L414 624L491 637L524 646L543 645L564 636L574 627L588 597L586 575L574 552L552 532L532 526L491 525L456 518L415 515L288 520L260 531ZM546 452L539 429L522 409L499 395L478 391L390 395L265 410L242 422L232 432L228 444L230 467L246 495L256 501L279 503L350 494L415 494L485 509L509 506L532 495L544 478ZM276 2L264 8L255 20L251 100L236 157L209 219L144 323L62 435L31 500L16 554L3 652L3 734L13 819L30 879L62 947L103 1005L145 1043L192 1073L224 1088L281 1107L363 1121L373 1116L371 1109L346 1088L305 1044L288 1012L277 970L276 948L291 916L312 898L374 884L522 876L640 877L746 885L821 879L837 871L849 855L851 840L845 825L819 807L741 790L635 782L580 773L545 776L467 773L424 760L360 756L324 738L276 698L271 684L272 669L283 645L233 597L227 602L226 615L234 630L239 651L241 724L235 755L230 759L220 755L218 740L225 673L221 633L190 532L163 475L166 471L171 471L192 497L211 542L216 547L222 546L239 528L243 515L241 507L223 492L212 475L209 463L209 435L212 425L236 395L263 382L293 373L298 365L295 318L304 272L330 201L338 149L338 124L331 70L316 35L293 8Z"/></svg>Signeify</a><nav aria-label="Main"><a href="index.html#learn">Learn</a><a href="index.html#api">API</a><a href="index.html#meetings">Meetings</a><a href="index.html#contact">Contact</a></nav><a class="btn" href="https://app.signeify.com">Open Signeify</a></div></header>
+<main class="in page">
+<h1>SHEBA API</h1>
+<p class="lead">Put SHEBA on your website, app or screen. Send text, live speech or a recording, and she signs it in ASL with captions.</p>
+<p>The API is in early access. <a href="index.html#contact">Write to us</a> before you use it in a live product, so we can agree on use and tell you about changes.</p>
+<h2>Add her to a web page</h2>
+<div class="code"><button type="button">Copy</button><pre><code>&lt;div id="sheba" style="width:360px;height:480px">&lt;/div>
+&lt;script type="module">
+  import { Signer } from 'https://app.signeify.com/embed.js';
+
+  const sheba = new Signer(document.querySelector('#sheba'));
+  sheba.say('Welcome to our channel.');
+&lt;/script></code></pre></div>
+<h2>Send her words</h2>
+<div class="tab"><table><tr><th>Call</th><th>What it does</th></tr>
+<tr><td><code>say(text)</code></td><td>Signs text. Calls queue up, one after another.</td></tr>
+<tr><td><code>listen()</code></td><td>Signs live speech from the microphone. Start it from a click. She signs each phrase after a short pause.</td></tr>
+<tr><td><code>listen({ own: true })</code></td><td>The same, with the sound kept on the device. It downloads 56 MB the first time.</td></tr>
+<tr><td><code>play(file)</code></td><td>Signs a recording: a File or Blob, such as MP3, M4A or WAV.</td></tr>
+<tr><td><code>mute()</code> <code>stop()</code></td><td>Stops listening, or stops signing.</td></tr>
+<tr><td><code>speed(0.7)</code></td><td>Signs slower or faster, from 0.4 to 1.5.</td></tr>
+<tr><td><code>remove()</code></td><td>Takes her off the page.</td></tr></table></div>
+<h2>Know what she is doing</h2>
+<div class="code"><button type="button">Copy</button><pre><code>sheba
+  .on('heard', e => console.log(e.text))
+  .on('signing', () => console.log('signing'))
+  .on('idle', () => console.log('finished'))
+  .on('error', e => console.log(e.reason));</code></pre></div>
+<h2>TV and live events</h2>
+<p>Send her your live captions, one line at a time, with <code>say()</code>. Open the page as a browser source in your streaming or graphics software and place her in the corner of the picture. She needs a little time to sign each sentence, so she runs slightly behind fast speech.</p>
+<h2>Phone and desktop apps</h2>
+<p>Open <code>https://app.signeify.com/#signer</code> in a web view and post messages to it, such as <code>{ signeify: 'say', text: 'Hello' }</code>, <code>{ signeify: 'listen' }</code> or <code>{ signeify: 'stop' }</code>.</p>
+<h2>Good to know</h2>
+<ul><li>She signs in ASL and understands English.</li><li>She knows 106 signs and fingerspells the rest.</li><li>What you send is not stored by the embedded signer.</li><li>Do not use her for medical, legal or emergency information. Use a qualified interpreter.</li></ul>
+<div class="row"><a class="btn" href="index.html#contact">Ask for early access</a></div>
+</main>
+<footer class="foot"><div class="in"><div><a class="logo" href="index.html"><svg viewBox="0 0 854 1124" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M287 665L289 689L308 710L336 726L366 738L428 742L450 751L475 756L576 760L604 749L617 736L621 725L622 708L614 688L592 669L572 663L519 662L472 652L382 647L307 649L292 655ZM243 553L245 576L260 600L286 619L315 625L414 624L491 637L524 646L543 645L564 636L574 627L588 597L586 575L574 552L552 532L532 526L491 525L456 518L415 515L288 520L260 531ZM546 452L539 429L522 409L499 395L478 391L390 395L265 410L242 422L232 432L228 444L230 467L246 495L256 501L279 503L350 494L415 494L485 509L509 506L532 495L544 478ZM276 2L264 8L255 20L251 100L236 157L209 219L144 323L62 435L31 500L16 554L3 652L3 734L13 819L30 879L62 947L103 1005L145 1043L192 1073L224 1088L281 1107L363 1121L373 1116L371 1109L346 1088L305 1044L288 1012L277 970L276 948L291 916L312 898L374 884L522 876L640 877L746 885L821 879L837 871L849 855L851 840L845 825L819 807L741 790L635 782L580 773L545 776L467 773L424 760L360 756L324 738L276 698L271 684L272 669L283 645L233 597L227 602L226 615L234 630L239 651L241 724L235 755L230 759L220 755L218 740L225 673L221 633L190 532L163 475L166 471L171 471L192 497L211 542L216 547L222 546L239 528L243 515L241 507L223 492L212 475L209 463L209 435L212 425L236 395L263 382L293 373L298 365L295 318L304 272L330 201L338 149L338 124L331 70L316 35L293 8Z"/></svg>Signeify</a><p>We turn speech and text into sign language, starting with ASL.</p></div><div><h3>Products</h3><a href="index.html#learn">Learn with SHEBA</a><a href="api.html">SHEBA API</a><a href="index.html#meetings">Signeify Meetings</a></div><div><h3>Signeify</h3><a href="index.html#sheba">Meet SHEBA</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a></div><p class="end">© 2026 Signeify</p></div></footer>
+<script>
+document.querySelectorAll('.code button').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.nextElementSibling.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(b.nextElementSibling); b.textContent = 'Selected'; } setTimeout(() => (b.textContent = 'Copy'), 1600); });
+</script>
+</body></html>
